@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MS GIFTS | Curated Luxury Gift Boutique</title>
+  <link rel="icon" type="image/jpeg" id="siteFavicon" />
+  
+  <!-- Google Fonts: Cormorant Garamond (Luxury Serif) & Plus Jakarta Sans (Clean Modern UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: {
+              DEFAULT: '#1C1611',
+              dark: '#0E0A07',
+              light: '#3B2F24',
+              50: '#FBEEDF',
+            },
+            rosegold: {
+              DEFAULT: '#B07A22',
+              dark: '#865A12',
+              light: '#E7BD6E',
+              50: '#FDF3E2',
+            },
+            ivory: '#FDF6EE',
+            navy: '#17120D',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'luxury': '0 12px 42px -10px rgba(23, 18, 13, 0.09)',
+            'luxury-hover': '0 22px 54px -12px rgba(28, 22, 17, 0.18)',
+            'gold-glow': '0 10px 28px -5px rgba(176, 122, 34, 0.42)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Luxury Styling & Scroll Animations */
+    body {
+      background-color: #FDF6EE;
+      color: #17120D;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-luxury {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Glassmorphism Sticky Header */
+    /* Aesthetic Blue & Gold Shimmer Text & Subtle Grain/Glass Accents */
+    .gold-shimmer-text {
+      background: linear-gradient(120deg, #E7BD6E 0%, #FFE5AE 45%, #B07A22 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .glass-nav {
+      background: rgba(253, 246, 238, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(176, 122, 34, 0.28);
+    }
+
+    /* Hero Subtle Shimmer & Overlay */
+    .hero-gradient {
+      background: linear-gradient(120deg, rgba(14, 10, 7, 0.90) 0%, rgba(28, 22, 17, 0.80) 52%, rgba(23, 18, 13, 0.58) 100%);
+    }
+
+    /* Product Card Image Zoom & Elevation */
+    .product-card {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+    }
+    .product-card .product-img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:hover .product-img {
+      transform: scale(1.07);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FDF6EE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B07A22;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1C1611;
+    }
+
+
+    /* ===== Hero Banner: Decorative Gold Background Layers ===== */
+    .hero-deco { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+    .hero-pattern {
+      position:absolute; inset:0; opacity:.5;
+      background-image:
+        radial-gradient(circle, rgba(231,189,110,.35) 1px, transparent 1.6px),
+        linear-gradient(45deg, transparent 49.5%, rgba(231,189,110,.07) 50%, transparent 50.5%),
+        linear-gradient(-45deg, transparent 49.5%, rgba(231,189,110,.07) 50%, transparent 50.5%);
+      background-size: 34px 34px, 68px 68px, 68px 68px;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%, #000 100%);
+              mask-image: linear-gradient(90deg, transparent 0%, #000 55%, #000 100%);
+    }
+    .hero-orb { position:absolute; border-radius:9999px; filter:blur(70px); animation:orbDrift 16s ease-in-out infinite alternate; }
+    @keyframes orbDrift { from{transform:translate(0,0) scale(1);} to{transform:translate(40px,-30px) scale(1.18);} }
+
+    .hero-art { position:absolute; right:-14%; top:50%; width:min(78vw,680px); transform:translateY(-50%); opacity:.42; }
+    @media (min-width:1024px){ .hero-art{ right:-2%; opacity:.95; } }
+    .hero-art .draw { stroke-dasharray:1400; stroke-dashoffset:1400; animation:drawLine 5s ease-out .3s forwards; }
+    .hero-art .draw-slow { stroke-dasharray:1400; stroke-dashoffset:1400; animation:drawLine 7s ease-out .8s forwards; }
+    @keyframes drawLine { to{ stroke-dashoffset:0; } }
+    .hero-art .bow { animation:bowFloat 6s ease-in-out infinite; transform-origin:300px 190px; }
+    @keyframes bowFloat { 0%,100%{transform:translateY(0) rotate(-1.2deg);} 50%{transform:translateY(-10px) rotate(1.2deg);} }
+    .hero-art .spin { animation:slowSpin 60s linear infinite; transform-origin:300px 300px; }
+    @keyframes slowSpin { to{ transform:rotate(360deg); } }
+    .hero-art .heartbeat { animation:heartBeat 2.6s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+    @keyframes heartBeat { 0%,100%{transform:scale(1);} 14%{transform:scale(1.18);} 28%{transform:scale(1);} 42%{transform:scale(1.12);} }
+
+    .sparkle {
+      position:absolute; width:14px; height:14px; background:linear-gradient(135deg,#FFE5AE,#E7BD6E);
+      clip-path:polygon(50% 0%,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0% 50%,38% 38%);
+      opacity:0; animation:twinkle 4s ease-in-out infinite;
+      filter:drop-shadow(0 0 6px rgba(231,189,110,.9));
+    }
+    @keyframes twinkle { 0%,100%{opacity:0; transform:scale(.4) rotate(0);} 50%{opacity:.95; transform:scale(1) rotate(45deg);} }
+
+    .float-heart { position:absolute; bottom:-30px; color:#E7BD6E; opacity:0; animation:floatUp 14s linear infinite; }
+    @keyframes floatUp {
+      0%{ transform:translateY(0) translateX(0) rotate(-8deg); opacity:0; }
+      10%{ opacity:.55; }
+      50%{ transform:translateY(-260px) translateX(18px) rotate(8deg); }
+      90%{ opacity:.35; }
+      100%{ transform:translateY(-560px) translateX(-14px) rotate(-6deg); opacity:0; }
+    }
+    .hero-wave { position:absolute; left:0; bottom:0; width:100%; height:90px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-orb,.sparkle,.float-heart,.hero-art .bow,.hero-art .spin,.hero-art .heartbeat { animation:none !important; }
+      .hero-art .draw,.hero-art .draw-slow { animation:none !important; stroke-dashoffset:0; }
+      .sparkle{ opacity:.6; }
+    }
+
+    /* Floating WhatsApp Pulse */
+    @keyframes subtlePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+      50% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+    }
+    .wa-pulse {
+      animation: subtlePulse 2.8s infinite;
+    }
+
+    /* Custom Toggle Switch for Admin */
+    .toggle-checkbox:checked {
+      right: 0;
+      border-color: #1C1611;
+    }
+    .toggle-checkbox:checked + .toggle-label {
+      background-color: #1C1611;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rosegold selection:text-white">
+
+  <!-- ==================== TOP ANNOUNCEMENT BAR ==================== -->
+  <div class="bg-royal text-white text-xs sm:text-sm py-2.5 px-4 text-center tracking-wide border-b border-rosegold/30">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
+      <span class="inline-block w-1.5 h-1.5 rounded-full bg-rosegold"></span>
+      <p class="font-medium text-white/95">
+        Complimentary Luxury Gift Wrapping &amp; Personalized Calligraphed Note Card on Every Order
+      </p>
+      <span class="hidden sm:inline text-rosegold-light">|</span>
+      <a href="https://wa.me/923122800099?text=Hello%20MS%20Gifts!%20I%20would%20like%20assistance%20choosing%20a%20gift." target="_blank" rel="noopener noreferrer" class="underline decoration-rosegold hover:text-rosegold-light transition font-semibold">
+        WhatsApp Concierge: +92 312 2800099
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+  <header id="navbar" class="sticky top-0 z-40 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo & Custom SVG Emblem -->
+        <a href="#home" class="flex items-center group focus:outline-none" aria-label="MS GIFT - More Than Just a Gift">
+          <img data-brand-logo alt="MS GIFT - More Than Just a Gift" class="h-[4.25rem] w-auto rounded-xl shadow-sm border border-rosegold/30 group-hover:scale-105 transition-transform" />
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium text-navy/80">
+          <a href="#home" class="hover:text-royal transition-colors py-1">Home</a>
+          <a href="#categories" class="hover:text-royal transition-colors py-1">Collections</a>
+          <a href="#catalog" onclick="setQuickFilter('Featured')" class="hover:text-royal transition-colors py-1">Featured</a>
+          <a href="#catalog" onclick="setQuickFilter('New Arrival')" class="hover:text-royal transition-colors py-1">New Arrivals</a>
+          <a href="#catalog" onclick="setQuickFilter('Best Seller')" class="hover:text-royal transition-colors py-1">Best Sellers</a>
+          <a href="#why-us" class="hover:text-royal transition-colors py-1">Why Us</a>
+          <a href="#reviews" class="hover:text-royal transition-colors py-1">Reviews</a>
+        </nav>
+
+        <!-- Right Actions: Search Trigger, Admin Login/Panel Button, Mobile Menu Button -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Quick Search Scroll Trigger -->
+          <button onclick="focusCatalogSearch()" title="Search Gifts" class="p-2.5 rounded-full text-navy/75 hover:text-royal hover:bg-royal-50 transition-colors" aria-label="Search Products">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+
+          <!-- Subtle Admin Portal Button -->
+          <button id="headerAdminBtn" onclick="handleAdminAccess()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border border-rosegold/40 text-royal hover:bg-royal hover:text-white hover:border-royal transition-all shadow-sm">
+            <svg class="w-3.5 h-3.5 text-rosegold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span id="headerAdminText">Admin</span>
+          </button>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl text-royal hover:bg-royal-50 transition-colors" aria-label="Toggle Menu">
+            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-rosegold/20 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+      <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-royal-50 hover:text-royal">Home</a>
+      <a href="#categories" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-royal-50 hover:text-royal">Collections</a>
+      <a href="#catalog" onclick="setQuickFilter('Featured'); toggleMobileMenu();" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-royal-50 hover:text-royal">Featured Gifts</a>
+      <a href="#catalog" onclick="setQuickFilter('New Arrival'); toggleMobileMenu();" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-royal-50 hover:text-royal">New Arrivals</a>
+      <a href="#catalog" onclick="setQuickFilter('Best Seller'); toggleMobileMenu();" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-royal-50 hover:text-royal">Best Sellers</a>
+      <a href="#why-us" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-royal-50 hover:text-royal">Why Choose MS Gifts</a>
+      <a href="#reviews" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-royal-50 hover:text-royal">Customer Reviews</a>
+      <div class="pt-2 border-t border-gray-100">
+        <a href="https://wa.me/923122800099?text=Hello%20MS%20Gifts!%20I%20would%20like%20to%20place%20a%20custom%20gift%20order." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-royal text-white text-sm font-semibold">
+          Order via WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO BANNER SECTION ==================== -->
+  <section id="home" class="relative overflow-hidden bg-navy">
+    <!-- Background High-Resolution Luxury Gift Image -->
+    <div class="absolute inset-0">
+      <img 
+        src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1920&q=85" 
+        alt="Luxury curated gift box with satin ribbon" 
+        class="w-full h-full object-cover object-center opacity-65 scale-105"
+        onerror="this.style.display='none'"
+      />
+      <div class="absolute inset-0 hero-gradient"></div>
+    </div>
+
+    <!-- Decorative Gold Background Layers (sparkles, hearts, ribbon & bow art) -->
+    <div class="hero-deco" aria-hidden="true">
+      <div class="hero-pattern"></div>
+      <div class="hero-orb" style="width:420px;height:420px;left:-120px;top:-100px;background:rgba(176,122,34,.38)"></div>
+      <div class="hero-orb" style="width:360px;height:360px;right:10%;bottom:-140px;background:rgba(231,189,110,.30);animation-delay:-6s"></div>
+      <div class="hero-orb" style="width:240px;height:240px;left:42%;top:8%;background:rgba(255,229,174,.14);animation-delay:-3s"></div>
+
+      <svg class="hero-art" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="heroGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FFE5AE"/><stop offset=".5" stop-color="#E7BD6E"/><stop offset="1" stop-color="#B07A22"/>
+          </linearGradient>
+          <radialGradient id="heroGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#E7BD6E" stop-opacity=".30"/><stop offset="1" stop-color="#E7BD6E" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="300" cy="300" r="290" fill="url(#heroGlow)"/>
+        <!-- rotating dotted ring -->
+        <g class="spin"><circle cx="300" cy="300" r="268" stroke="url(#heroGold)" stroke-width="1.4" stroke-dasharray="2 12" stroke-linecap="round" opacity=".7"/></g>
+        <!-- main arc, like the logo's circle -->
+        <path class="draw" d="M96 400 C 40 250, 150 70, 330 46 C 450 32, 540 100, 560 200" stroke="url(#heroGold)" stroke-width="3" stroke-linecap="round"/>
+        <path class="draw-slow" d="M520 120 C 585 210, 560 380, 440 476" stroke="url(#heroGold)" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
+        <circle cx="300" cy="300" r="205" stroke="url(#heroGold)" stroke-width="1" opacity=".35"/>
+        <!-- bow -->
+        <g class="bow" stroke="url(#heroGold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M300 190 C 262 130, 190 118, 186 160 C 184 198, 262 206, 300 190 Z" fill="rgba(231,189,110,.10)"/>
+          <path d="M300 190 C 338 130, 410 118, 414 160 C 416 198, 338 206, 300 190 Z" fill="rgba(231,189,110,.10)"/>
+          <path d="M300 190 C 270 232, 232 252, 206 250"/>
+          <path d="M300 190 C 330 232, 368 252, 394 250"/>
+          <ellipse cx="300" cy="190" rx="15" ry="19" fill="#E7BD6E" fill-opacity=".85" stroke="none"/>
+        </g>
+        <!-- big swoosh ribbon -->
+        <path class="draw" d="M70 400 C 150 300, 300 360, 400 330 C 470 308, 500 330, 520 350" stroke="url(#heroGold)" stroke-width="4.5" stroke-linecap="round"/>
+        <path class="draw-slow" d="M95 428 C 190 350, 320 392, 410 360" stroke="url(#heroGold)" stroke-width="1.6" stroke-linecap="round" opacity=".65"/>
+        <!-- heart where the ribbon ends -->
+        <path class="heartbeat" d="M528 330 c-12 -26 -42 -12 -30 12 c8 14 30 28 30 28 s22 -14 30 -28 c12 -24 -18 -38 -30 -12z" stroke="url(#heroGold)" stroke-width="3" fill="rgba(231,189,110,.18)" stroke-linejoin="round" transform="translate(0,-6)"/>
+        <!-- gift box outline -->
+        <g stroke="url(#heroGold)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity=".85" transform="translate(0,34)">
+          <rect x="236" y="410" width="128" height="92" rx="4" fill="rgba(231,189,110,.07)"/>
+          <rect x="224" y="388" width="152" height="30" rx="4" fill="rgba(231,189,110,.12)"/>
+          <line x1="300" y1="388" x2="300" y2="502"/>
+        </g>
+      </svg>
+
+      <span class="sparkle" style="left:44%;top:25%;width:14px;height:14px;animation-delay:2.6s;animation-duration:3.2s"></span>
+      <span class="sparkle" style="left:71%;top:18%;width:12px;height:12px;animation-delay:2.3s;animation-duration:5.7s"></span>
+      <span class="sparkle" style="left:30%;top:10%;width:8px;height:8px;animation-delay:1.7s;animation-duration:3.2s"></span>
+      <span class="sparkle" style="left:14%;top:76%;width:14px;height:14px;animation-delay:0.2s;animation-duration:4.7s"></span>
+      <span class="sparkle" style="left:31%;top:86%;width:18px;height:18px;animation-delay:3.8s;animation-duration:4.7s"></span>
+      <span class="sparkle" style="left:53%;top:12%;width:10px;height:10px;animation-delay:0.2s;animation-duration:5.6s"></span>
+      <span class="sparkle" style="left:40%;top:59%;width:10px;height:10px;animation-delay:2.2s;animation-duration:4.7s"></span>
+      <span class="sparkle" style="left:74%;top:29%;width:8px;height:8px;animation-delay:2.3s;animation-duration:4.9s"></span>
+      <span class="sparkle" style="left:50%;top:18%;width:18px;height:18px;animation-delay:2.8s;animation-duration:4.7s"></span>
+      <span class="sparkle" style="left:82%;top:32%;width:14px;height:14px;animation-delay:2.7s;animation-duration:4.3s"></span>
+      <span class="sparkle" style="left:43%;top:65%;width:18px;height:18px;animation-delay:3.7s;animation-duration:4.1s"></span>
+      <span class="sparkle" style="left:34%;top:29%;width:10px;height:10px;animation-delay:0.3s;animation-duration:3.9s"></span>
+      <span class="sparkle" style="left:66%;top:49%;width:14px;height:14px;animation-delay:1.2s;animation-duration:5.9s"></span>
+      <span class="sparkle" style="left:18%;top:71%;width:14px;height:14px;animation-delay:0.7s;animation-duration:4.0s"></span>
+      <span class="sparkle" style="left:65%;top:59%;width:8px;height:8px;animation-delay:3.8s;animation-duration:3.2s"></span>
+      <span class="sparkle" style="left:74%;top:79%;width:12px;height:12px;animation-delay:1.4s;animation-duration:4.1s"></span>
+      <span class="sparkle" style="left:66%;top:80%;width:14px;height:14px;animation-delay:0.3s;animation-duration:3.3s"></span>
+      <span class="sparkle" style="left:37%;top:66%;width:8px;height:8px;animation-delay:0.2s;animation-duration:5.1s"></span>
+      <span class="sparkle" style="left:85%;top:79%;width:14px;height:14px;animation-delay:1.1s;animation-duration:4.2s"></span>
+      <span class="sparkle" style="left:88%;top:50%;width:8px;height:8px;animation-delay:3.8s;animation-duration:4.1s"></span>
+      <span class="sparkle" style="left:81%;top:20%;width:14px;height:14px;animation-delay:0.2s;animation-duration:5.3s"></span>
+      <span class="sparkle" style="left:19%;top:37%;width:14px;height:14px;animation-delay:1.6s;animation-duration:5.6s"></span>
+      <span class="float-heart" style="left:8%;animation-delay:0.0s;animation-duration:13s"><svg viewBox="0 0 24 24" fill="currentColor" style="width:12px;height:12px"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 2.9 4.5 6.5 4.5c2 0 3.6 1.1 5.5 3.1 1.9-2 3.5-3.1 5.5-3.1 3.6 0 5.6 3.7 4.1 7.2C19.5 16.4 12 21 12 21z"/></svg></span>
+      <span class="float-heart" style="left:22%;animation-delay:1.9s;animation-duration:15s"><svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 2.9 4.5 6.5 4.5c2 0 3.6 1.1 5.5 3.1 1.9-2 3.5-3.1 5.5-3.1 3.6 0 5.6 3.7 4.1 7.2C19.5 16.4 12 21 12 21z"/></svg></span>
+      <span class="float-heart" style="left:38%;animation-delay:3.8s;animation-duration:14s"><svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 2.9 4.5 6.5 4.5c2 0 3.6 1.1 5.5 3.1 1.9-2 3.5-3.1 5.5-3.1 3.6 0 5.6 3.7 4.1 7.2C19.5 16.4 12 21 12 21z"/></svg></span>
+      <span class="float-heart" style="left:55%;animation-delay:5.7s;animation-duration:18s"><svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 2.9 4.5 6.5 4.5c2 0 3.6 1.1 5.5 3.1 1.9-2 3.5-3.1 5.5-3.1 3.6 0 5.6 3.7 4.1 7.2C19.5 16.4 12 21 12 21z"/></svg></span>
+      <span class="float-heart" style="left:68%;animation-delay:7.6s;animation-duration:18s"><svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 2.9 4.5 6.5 4.5c2 0 3.6 1.1 5.5 3.1 1.9-2 3.5-3.1 5.5-3.1 3.6 0 5.6 3.7 4.1 7.2C19.5 16.4 12 21 12 21z"/></svg></span>
+      <span class="float-heart" style="left:82%;animation-delay:9.5s;animation-duration:14s"><svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 2.9 4.5 6.5 4.5c2 0 3.6 1.1 5.5 3.1 1.9-2 3.5-3.1 5.5-3.1 3.6 0 5.6 3.7 4.1 7.2C19.5 16.4 12 21 12 21z"/></svg></span>
+      <span class="float-heart" style="left:92%;animation-delay:11.4s;animation-duration:14s"><svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 2.9 4.5 6.5 4.5c2 0 3.6 1.1 5.5 3.1 1.9-2 3.5-3.1 5.5-3.1 3.6 0 5.6 3.7 4.1 7.2C19.5 16.4 12 21 12 21z"/></svg></span>
+
+      <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path d="M0 60 C 240 10, 480 100, 720 52 C 960 4, 1200 90, 1440 40" stroke="#E7BD6E" stroke-width="1.6" opacity=".55"/>
+        <path d="M0 74 C 260 30, 500 108, 740 68 C 980 28, 1210 100, 1440 58" stroke="#B07A22" stroke-width="1.2" opacity=".5"/>
+      </svg>
+    </div>
+
+    <!-- Decorative Rose Gold Frame Accents -->
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-36">
+      <div class="max-w-2xl text-white space-y-6">
+        <!-- Welcome Pill Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-rosegold/40 text-rosegold-light text-xs sm:text-sm font-medium tracking-wider uppercase">
+          <svg class="w-4 h-4 text-rosegold" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+          </svg>
+          <span>Welcome to MS GIFTS Boutique</span>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 class="font-luxury text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight text-white">
+          Curated Elegance for Life’s Most <span class="italic gold-shimmer-text font-semibold">Cherished</span> Moments
+        </h1>
+
+        <!-- Subtitle / Welcome Message -->
+        <p class="text-base sm:text-lg text-white/85 leading-relaxed font-light max-w-xl">
+          Discover bespoke gift hampers, fresh floral arrangements, artisanal chocolates, and personalized keepsakes—thoughtfully wrapped in royal sophistication and delivered straight to their doorstep.
+        </p>
+
+        <!-- Primary & Secondary CTA Buttons -->
+        <div class="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+          <a href="#catalog" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-rosegold hover:bg-rosegold-dark text-white font-semibold text-sm sm:text-base tracking-wide shadow-gold-glow transition-all transform hover:-translate-y-0.5">
+            <span>Shop Now</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a href="https://wa.me/923122800099?text=Hello%20MS%20Gifts!%20I%20would%20like%20to%20explore%20your%20luxury%20gift%20collection." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-white/10 hover:bg-white hover:text-royal text-white border border-white/30 backdrop-blur-sm font-semibold text-sm sm:text-base transition-all">
+            <svg class="w-5 h-5 text-[#25D366]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            <span>Order via WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- Trust Highlights Strip -->
+        <div class="pt-6 grid grid-cols-3 gap-4 border-t border-white/15 max-w-lg text-xs sm:text-sm">
+          <div>
+            <span class="block font-luxury text-2xl font-bold text-rosegold-light">100%</span>
+            <span class="text-white/75">Bespoke Packaging</span>
+          </div>
+          <div>
+            <span class="block font-luxury text-2xl font-bold text-rosegold-light">Same-Day</span>
+            <span class="text-white/75">Express Dispatch</span>
+          </div>
+          <div>
+            <span class="block font-luxury text-2xl font-bold text-rosegold-light">4.9 ★</span>
+            <span class="text-white/75">Verified Gifting</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GIFT CATEGORIES SHOWCASE ==================== -->
+  <section id="categories" class="py-16 sm:py-20 bg-white border-b border-rosegold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.25em] text-rosegold">Curated Collections</span>
+        <h2 class="font-luxury text-3xl sm:text-5xl font-bold text-royal mt-2">Shop by Gift Category</h2>
+        <p class="text-navy/70 text-sm sm:text-base mt-3">
+          Select a collection below to explore handcrafted gifts tailored for every occasion and milestone.
+        </p>
+      </div>
+
+      <!-- Interactive Category Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 reveal" id="categoryShowcaseGrid">
+        <!-- Populated dynamically via JS for active state synchronization -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HIGHLIGHTS SHOWCASE (FEATURED / NEW ARRIVALS / BEST SELLERS) ==================== -->
+  <section id="highlights" class="py-16 bg-ivory border-b border-rosegold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4 reveal">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.25em] text-rosegold">Editor's Selection</span>
+          <h2 class="font-luxury text-3xl sm:text-5xl font-bold text-royal mt-1">Signature Spotlights</h2>
+        </div>
+
+        <!-- Spotlight Tabs -->
+        <div class="inline-flex p-1.5 rounded-full bg-white border border-rosegold/25 shadow-sm self-start md:self-auto">
+          <button onclick="switchSpotlightTab('Featured')" id="tab-Featured" class="spotlight-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-royal text-white">
+            Featured
+          </button>
+          <button onclick="switchSpotlightTab('New Arrival')" id="tab-New Arrival" class="spotlight-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all text-navy/70 hover:text-royal">
+            New Arrivals
+          </button>
+          <button onclick="switchSpotlightTab('Best Seller')" id="tab-Best Seller" class="spotlight-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all text-navy/70 hover:text-royal">
+            Best Sellers
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Card Spotlight Grid -->
+      <div id="spotlightGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN FULL CATALOG WITH SEARCH, FILTERS & SORTING ==================== -->
+  <section id="catalog" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.25em] text-rosegold">The Boutique Catalog</span>
+        <h2 class="font-luxury text-3xl sm:text-5xl font-bold text-royal mt-2">Explore All Luxury Gifts</h2>
+        <p class="text-navy/70 text-sm sm:text-base mt-3">
+          Filter by category, search by gift name, or sort by price. Click any item to customize quantity and order effortlessly via WhatsApp.
+        </p>
+      </div>
+
+      <!-- Filter, Search & Sort Control Bar -->
+      <div class="bg-ivory p-4 sm:p-6 rounded-2xl border border-rosegold/25 shadow-luxury mb-10 space-y-5">
+        <div class="flex flex-col lg:flex-row gap-4 justify-between items-stretch lg:items-center">
+          
+          <!-- Search Input -->
+          <div class="relative flex-1 max-w-xl">
+            <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-rosegold">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input 
+              type="text" 
+              id="searchInput" 
+              oninput="handleSearchInput(this.value)"
+              placeholder="Search luxury gifts, hampers, chocolates, perfumes..." 
+              class="w-full pl-11 pr-10 py-3 rounded-xl bg-white border border-rosegold/30 text-sm text-navy placeholder-navy/45 focus:outline-none focus:ring-2 focus:ring-royal/20 focus:border-royal transition"
+            />
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-navy/40 hover:text-royal">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Tag Filter & Price Sorting -->
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-3">
+            <!-- Badge / Tag Filter -->
+            <select id="tagFilterSelect" onchange="handleTagFilter(this.value)" aria-label="Filter by Tag" class="w-full sm:w-auto px-4 py-3 rounded-xl bg-white border border-rosegold/30 text-sm font-medium text-navy focus:outline-none focus:border-royal cursor-pointer">
+              <option value="All">All Collections</option>
+              <option value="Featured">Featured Only</option>
+              <option value="New Arrival">New Arrivals</option>
+              <option value="Best Seller">Best Sellers</option>
+            </select>
+
+            <!-- Price Sort -->
+            <select id="sortSelect" onchange="handleSortChange(this.value)" aria-label="Sort Products" class="w-full sm:w-auto px-4 py-3 rounded-xl bg-white border border-rosegold/30 text-sm font-medium text-navy focus:outline-none focus:border-royal cursor-pointer">
+              <option value="default">Sort: Recommended</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="categoryFilterPills">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Active Filter Status & Count -->
+      <div class="flex items-center justify-between mb-6 text-sm text-navy/70">
+        <p id="catalogCountText">Showing <span class="font-semibold text-royal">12</span> curated gifts</p>
+        <button id="resetFiltersBtn" onclick="resetAllFilters()" class="hidden text-xs font-semibold text-rosegold-dark hover:text-royal underline">
+          Reset all filters
+        </button>
+      </div>
+
+      <!-- Product Cards Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
+        <!-- Rendered dynamically via JS -->
+      </div>
+
+      <!-- Empty Search / Filter State -->
+      <div id="emptyState" class="hidden text-center py-16 px-4 bg-ivory rounded-3xl border border-dashed border-rosegold/40">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-rosegold/15 flex items-center justify-center text-rosegold">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+        <h3 class="font-luxury text-2xl sm:text-3xl font-bold text-royal">No Matching Gifts Found</h3>
+        <p class="text-navy/65 text-sm max-w-md mx-auto mt-2">
+          We couldn’t find any gift items matching your current search or category filters. Try adjusting your criteria or view our complete collection.
+        </p>
+        <button onclick="resetAllFilters()" class="mt-6 px-6 py-3 rounded-full bg-royal hover:bg-royal-dark text-white text-sm font-semibold transition">
+          View All Gifts
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== WHY CHOOSE MS GIFTS ==================== -->
+  <section id="why-us" class="py-16 sm:py-24 bg-royal text-white relative overflow-hidden">
+    <!-- Subtle Decorative Background Circles -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-rosegold/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-white/5 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.25em] text-rosegold-light">The MS GIFTS Promise</span>
+        <h2 class="font-luxury text-3xl sm:text-5xl font-bold text-white mt-2">Why Discerning Givers Choose Us</h2>
+        <p class="text-white/75 text-sm sm:text-base mt-3">
+          Every box is an unforgettable unboxing experience crafted with care, artistry, and attention to the finest details.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 reveal">
+        <!-- Pillar 1 -->
+        <div class="p-7 rounded-2xl bg-white/5 border border-rosegold/25 backdrop-blur-sm hover:bg-white/10 transition">
+          <div class="w-12 h-12 rounded-xl bg-rosegold/20 border border-rosegold/40 flex items-center justify-center text-rosegold-light mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+            </svg>
+          </div>
+          <h3 class="font-luxury text-2xl font-bold text-white mb-2">Handcrafted Curation</h3>
+          <p class="text-sm text-white/75 leading-relaxed">
+            Each hamper and floral arrangement is hand-assembled using premium keepsake boxes, silk ribbons, and fresh botanicals.
+          </p>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="p-7 rounded-2xl bg-white/5 border border-rosegold/25 backdrop-blur-sm hover:bg-white/10 transition">
+          <div class="w-12 h-12 rounded-xl bg-rosegold/20 border border-rosegold/40 flex items-center justify-center text-rosegold-light mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+          </div>
+          <h3 class="font-luxury text-2xl font-bold text-white mb-2">Bespoke Note Cards</h3>
+          <p class="text-sm text-white/75 leading-relaxed">
+            Include your heartfelt message at no extra charge—printed on textured ivory cardstock sealed with gold embossing.
+          </p>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="p-7 rounded-2xl bg-white/5 border border-rosegold/25 backdrop-blur-sm hover:bg-white/10 transition">
+          <div class="w-12 h-12 rounded-xl bg-rosegold/20 border border-rosegold/40 flex items-center justify-center text-rosegold-light mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+          </div>
+          <h3 class="font-luxury text-2xl font-bold text-white mb-2">Swift &amp; Safe Delivery</h3>
+          <p class="text-sm text-white/75 leading-relaxed">
+            Same-day courier delivery across Karachi and secure, shock-protected nationwide shipping across Pakistan.
+          </p>
+        </div>
+
+        <!-- Pillar 4 -->
+        <div class="p-7 rounded-2xl bg-white/5 border border-rosegold/25 backdrop-blur-sm hover:bg-white/10 transition">
+          <div class="w-12 h-12 rounded-xl bg-rosegold/20 border border-rosegold/40 flex items-center justify-center text-rosegold-light mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+          </div>
+          <h3 class="font-luxury text-2xl font-bold text-white mb-2">WhatsApp Concierge</h3>
+          <p class="text-sm text-white/75 leading-relaxed">
+            Order in seconds with personal assistance on WhatsApp for custom gift combos, urgent surprises, and live updates.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CUSTOMER TESTIMONIALS ==================== -->
+  <section id="reviews" class="py-16 sm:py-24 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.25em] text-rosegold">Client Love</span>
+        <h2 class="font-luxury text-3xl sm:text-5xl font-bold text-royal mt-2">Cherished Stories &amp; Reviews</h2>
+        <p class="text-navy/70 text-sm sm:text-base mt-3">
+          Hear from customers who trusted MS GIFTS to celebrate birthdays, anniversaries, and unforgettable milestones.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 reveal">
+        <!-- Review 1 -->
+        <div class="bg-white p-8 rounded-2xl border border-rosegold/20 shadow-luxury flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-rosegold mb-4" aria-label="5 out of 5 stars">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <p class="text-navy/80 text-sm sm:text-base italic leading-relaxed">
+              “Ordered the Rose Bloom Gift Box and Luxury Chocolate Hamper for my sister’s anniversary. The royal blue and rose gold packaging looked straight out of a designer boutique. She was thrilled!”
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-gray-100 flex items-center justify-between">
+            <div>
+              <h4 class="font-semibold text-royal text-sm">Ayesha Siddiqui</h4>
+              <span class="text-xs text-navy/55">Karachi • Verified Buyer</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-rosegold-50 text-rosegold-dark text-[11px] font-semibold">Anniversary Gift</span>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="bg-white p-8 rounded-2xl border border-rosegold/20 shadow-luxury flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-rosegold mb-4" aria-label="5 out of 5 stars">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <p class="text-navy/80 text-sm sm:text-base italic leading-relaxed">
+              “Ordering through WhatsApp was seamless and super responsive. I ordered the Elegant Perfume Set and a Personalised Mug, and they arrived the exact same afternoon with a handwritten note card.”
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-gray-100 flex items-center justify-between">
+            <div>
+              <h4 class="font-semibold text-royal text-sm">Hamza Tariq</h4>
+              <span class="text-xs text-navy/55">Lahore • Verified Buyer</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-rosegold-50 text-rosegold-dark text-[11px] font-semibold">Birthday Surprise</span>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="bg-white p-8 rounded-2xl border border-rosegold/20 shadow-luxury flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-rosegold mb-4" aria-label="5 out of 5 stars">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <p class="text-navy/80 text-sm sm:text-base italic leading-relaxed">
+              “The Premium Dry Fruit Basket and Congratulations Hamper exceeded every expectation. Fresh quality, sophisticated presentation, and wonderful customer care from MS GIFTS.”
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-gray-100 flex items-center justify-between">
+            <div>
+              <h4 class="font-semibold text-royal text-sm">Dr. Zainab Raza</h4>
+              <span class="text-xs text-navy/55">Islamabad • Verified Buyer</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-rosegold-50 text-rosegold-dark text-[11px] font-semibold">Corporate &amp; Family</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROFESSIONAL FOOTER ==================== -->
+  <footer class="bg-navy text-white pt-16 pb-10 border-t border-rosegold/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        
+        <!-- Brand Column -->
+        <div class="space-y-4">
+          <img data-brand-logo alt="MS GIFT - More Than Just a Gift" class="h-28 w-auto rounded-2xl border border-rosegold/40 shadow-lg" />
+          <p class="text-sm text-white/70 leading-relaxed">
+            Elevating the art of gifting with timeless luxury hampers, fresh blooms, and bespoke keepsakes crafted to celebrate every meaningful bond.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-luxury text-xl font-bold text-rosegold-light mb-4">Quick Navigation</h4>
+          <ul class="space-y-2.5 text-sm text-white/75">
+            <li><a href="#home" class="hover:text-rosegold-light transition">Home</a></li>
+            <li><a href="#categories" class="hover:text-rosegold-light transition">Gift Collections</a></li>
+            <li><a href="#catalog" class="hover:text-rosegold-light transition">Complete Catalog</a></li>
+            <li><a href="#why-us" class="hover:text-rosegold-light transition">Why Choose MS Gifts</a></li>
+            <li><a href="#reviews" class="hover:text-rosegold-light transition">Client Testimonials</a></li>
+          </ul>
+        </div>
+
+        <!-- Popular Categories -->
+        <div>
+          <h4 class="font-luxury text-xl font-bold text-rosegold-light mb-4">Gift Categories</h4>
+          <ul class="space-y-2.5 text-sm text-white/75">
+            <li><a href="#catalog" onclick="selectCategoryFilter('Floral & Bouquets')" class="hover:text-rosegold-light transition">Floral &amp; Bouquets</a></li>
+            <li><a href="#catalog" onclick="selectCategoryFilter('Gourmet & Chocolates')" class="hover:text-rosegold-light transition">Gourmet &amp; Chocolates</a></li>
+            <li><a href="#catalog" onclick="selectCategoryFilter('Personalized')" class="hover:text-rosegold-light transition">Personalized Keepsakes</a></li>
+            <li><a href="#catalog" onclick="selectCategoryFilter('Luxury Sets')" class="hover:text-rosegold-light transition">Luxury Perfume &amp; Jewellery</a></li>
+            <li><a href="#catalog" onclick="selectCategoryFilter('Celebrations')" class="hover:text-rosegold-light transition">Birthday &amp; Celebrations</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact & WhatsApp Concierge -->
+        <div>
+          <h4 class="font-luxury text-xl font-bold text-rosegold-light mb-4">Concierge &amp; Orders</h4>
+          <ul class="space-y-3 text-sm text-white/75">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-rosegold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <a href="https://wa.me/923122800099" target="_blank" rel="noopener noreferrer" class="hover:text-white transition font-medium">
+                +92 312 2800099 (WhatsApp)
+              </a>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-rosegold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>Mon – Sun: 10:00 AM – 11:00 PM PKT</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-rosegold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Karachi &amp; Nationwide Express Delivery</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright & Discreet Admin Trigger -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/55">
+        <p>&copy; <span id="currentYear"></span> MS GIFTS. All rights reserved. Crafted with elegance.</p>
+        <div class="flex items-center gap-5">
+          <span>Direct WhatsApp Ordering</span>
+          <button onclick="handleAdminAccess()" class="text-white/50 hover:text-rosegold-light underline transition">
+            Store Manager Login
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP CONCIERGE BUTTON ==================== -->
+  <a 
+    href="https://wa.me/923122800099?text=Hello%20MS%20Gifts!%20I%20would%20like%20to%20inquire%20about%20ordering%20a%20gift." 
+    target="_blank" 
+    rel="noopener noreferrer"
+    aria-label="Chat with MS Gifts on WhatsApp"
+    class="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-4 py-3.5 rounded-full shadow-2xl wa-pulse transition-transform hover:scale-105 group"
+  >
+    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+    </svg>
+    <span class="hidden sm:inline text-sm font-semibold pr-1">Chat &amp; Order</span>
+  </a>
+
+  <!-- ==================== PRODUCT QUICK-VIEW / DETAILS MODAL ==================== -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy/70 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-rosegold/30 transform transition-all max-h-[92vh] flex flex-col">
+      <!-- Close Header -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-ivory">
+        <span class="text-xs font-bold uppercase tracking-widest text-rosegold" id="modalCategory">Luxury Collection</span>
+        <button onclick="closeProductModal()" class="p-2 rounded-full hover:bg-royal-50 text-navy/60 hover:text-royal transition" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="overflow-y-auto p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-7 items-center">
+        <!-- Product Image -->
+        <div class="relative rounded-2xl overflow-hidden bg-ivory border border-rosegold/20 aspect-square">
+          <img id="modalImage" src="" alt="" class="w-full h-full object-cover" />
+          <span id="modalBadge" class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-royal text-white shadow-md"></span>
+        </div>
+
+        <!-- Product Info & Order Controls -->
+        <div class="space-y-5">
+          <div>
+            <div id="modalStockStatus" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full mb-2"></div>
+            <h3 id="modalTitle" class="font-luxury text-3xl sm:text-4xl font-bold text-royal leading-tight"></h3>
+            <p id="modalUnitPrice" class="text-xl sm:text-2xl font-bold text-rosegold-dark mt-2"></p>
+          </div>
+
+          <p id="modalDescription" class="text-sm text-navy/75 leading-relaxed"></p>
+
+          <!-- Quantity Selector -->
+          <div class="pt-2 border-t border-gray-100">
+            <label class="block text-xs font-bold uppercase tracking-wider text-navy/60 mb-2">Select Quantity</label>
+            <div class="flex items-center justify-between gap-4">
+              <div class="inline-flex items-center rounded-xl border border-rosegold/40 bg-ivory p-1">
+                <button type="button" onclick="updateModalQuantity(-1)" class="w-9 h-9 rounded-lg flex items-center justify-center text-royal hover:bg-white font-bold text-lg transition" aria-label="Decrease quantity">−</button>
+                <span id="modalQuantity" class="w-12 text-center font-bold text-navy text-base">1</span>
+                <button type="button" onclick="updateModalQuantity(1)" class="w-9 h-9 rounded-lg flex items-center justify-center text-royal hover:bg-white font-bold text-lg transition" aria-label="Increase quantity">+</button>
+              </div>
+              <div class="text-right">
+                <span class="block text-xs text-navy/55">Total Amount</span>
+                <span id="modalTotalPrice" class="text-lg font-bold text-royal"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- WhatsApp Order Button -->
+          <div class="pt-2">
+            <button id="modalOrderBtn" onclick="orderFromModal()" class="w-full py-4 px-6 rounded-xl bg-royal hover:bg-royal-dark text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg transition-all">
+              <svg class="w-5 h-5 text-[#25D366]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+              <span>Order Now on WhatsApp</span>
+            </button>
+            <p class="text-[11px] text-center text-navy/55 mt-2.5">
+              Includes complimentary gift wrap &amp; custom note card.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN LOGIN MODAL ==================== -->
+  <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy/75 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border border-rosegold/30">
+      <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-royal text-rosegold-light flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-luxury text-2xl font-bold text-royal leading-none">Admin Portal</h3>
+            <span class="text-xs text-navy/55">MS GIFTS Catalog Management</span>
+          </div>
+        </div>
+        <button onclick="closeAdminLoginModal()" class="p-2 rounded-full hover:bg-gray-100 text-navy/60">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form onsubmit="submitAdminLogin(event)" class="space-y-4">
+        <div>
+          <label for="adminUsername" class="block text-xs font-bold uppercase tracking-wider text-navy/70 mb-1.5">Username</label>
+          <input type="text" id="adminUsername" required autocomplete="username" placeholder="Enter admin username" class="w-full px-4 py-3 rounded-xl border border-rosegold/35 bg-ivory text-sm text-navy focus:outline-none focus:border-royal focus:bg-white" />
+        </div>
+        <div>
+          <label for="adminPassword" class="block text-xs font-bold uppercase tracking-wider text-navy/70 mb-1.5">Password</label>
+          <input type="password" id="adminPassword" required autocomplete="current-password" placeholder="Enter admin password" class="w-full px-4 py-3 rounded-xl border border-rosegold/35 bg-ivory text-sm text-navy focus:outline-none focus:border-royal focus:bg-white" />
+        </div>
+
+        <div id="adminLoginError" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
+          Invalid credentials. Please use Username: <strong>admin</strong> and Password: <strong>admin</strong>.
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-royal hover:bg-royal-dark text-white font-semibold text-sm shadow-md transition">
+          Access Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN DASHBOARD FULL OVERLAY ==================== -->
+  <div id="adminDashboardModal" class="fixed inset-0 z-50 hidden bg-ivory overflow-y-auto">
+    <!-- Top Admin Bar -->
+    <div class="sticky top-0 z-20 bg-royal text-white px-4 sm:px-8 py-4 shadow-lg border-b border-rosegold/40">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-rosegold flex items-center justify-center text-white font-bold font-luxury text-xl">
+            MS
+          </div>
+          <div>
+            <h2 class="font-luxury text-2xl font-bold leading-none">MS GIFTS — Product Manager</h2>
+            <span class="text-[11px] text-rosegold-light tracking-wider uppercase">Live Storefront Sync Active</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button onclick="confirmResetDefaults()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-medium text-white border border-white/20 transition">
+            Restore Default 12
+          </button>
+          <button onclick="closeAdminDashboard()" class="px-4 py-2 rounded-xl bg-rosegold hover:bg-rosegold-dark text-white text-xs sm:text-sm font-semibold shadow transition">
+            Back to Storefront
+          </button>
+          <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-red-500/20 hover:bg-red-600 text-red-100 hover:text-white text-xs font-semibold transition">
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-8">
+      
+      <!-- Admin KPI Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-rosegold/25 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-navy/55">Total Products</span>
+          <p id="statTotalProducts" class="font-luxury text-3xl sm:text-4xl font-bold text-royal mt-1">0</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-rosegold/25 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-navy/55">In Stock</span>
+          <p id="statInStock" class="font-luxury text-3xl sm:text-4xl font-bold text-emerald-700 mt-1">0</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-rosegold/25 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-navy/55">Out of Stock</span>
+          <p id="statOutOfStock" class="font-luxury text-3xl sm:text-4xl font-bold text-amber-700 mt-1">0</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-rosegold/25 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-navy/55">Avg. Gift Price</span>
+          <p id="statAvgPrice" class="font-luxury text-3xl sm:text-4xl font-bold text-rosegold-dark mt-1">Rs. 0</p>
+        </div>
+      </div>
+
+      <!-- Add / Edit Product Form Card -->
+      <div id="adminFormCard" class="bg-white rounded-3xl border border-rosegold/30 shadow-luxury p-6 sm:p-8">
+        <div class="flex items-center justify-between pb-4 mb-6 border-b border-gray-100">
+          <div>
+            <h3 id="adminFormTitle" class="font-luxury text-2xl sm:text-3xl font-bold text-royal">Add New Gift Product</h3>
+            <p class="text-xs text-navy/60 mt-0.5">Upload an image from your computer or paste an image URL. Changes appear immediately on the website.</p>
+          </div>
+          <button id="cancelEditBtn" onclick="resetAdminForm()" class="hidden px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-navy text-xs font-semibold transition">
+            Cancel Edit
+          </button>
+        </div>
+
+        <form id="productForm" onsubmit="saveProductForm(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <input type="hidden" id="editProductId" value="" />
+
+          <!-- Left Fields (7 Cols) -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-navy/70 mb-1.5">Product Name *</label>
+                <input type="text" id="prodName" required placeholder="e.g., Royal Velvet Gift Box" class="w-full px-4 py-2.5 rounded-xl border border-rosegold/35 bg-ivory text-sm text-navy focus:outline-none focus:border-royal focus:bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-navy/70 mb-1.5">Price (PKR) *</label>
+                <input type="number" id="prodPrice" required min="1" step="1" placeholder="e.g., 2499" class="w-full px-4 py-2.5 rounded-xl border border-rosegold/35 bg-ivory text-sm text-navy focus:outline-none focus:border-royal focus:bg-white" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-navy/70 mb-1.5">Category *</label>
+                <select id="prodCategory" class="w-full px-3.5 py-2.5 rounded-xl border border-rosegold/35 bg-ivory text-sm text-navy focus:outline-none focus:border-royal focus:bg-white">
+                  <option value="Floral & Bouquets">Floral &amp; Bouquets</option>
+                  <option value="Gourmet & Chocolates">Gourmet &amp; Chocolates</option>
+                  <option value="Personalized">Personalized</option>
+                  <option value="Luxury Sets">Luxury Sets</option>
+                  <option value="Celebrations">Celebrations</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-navy/70 mb-1.5">Highlight Badge</label>
+                <select id="prodBadge" class="w-full px-3.5 py-2.5 rounded-xl border border-rosegold/35 bg-ivory text-sm text-navy focus:outline-none focus:border-royal focus:bg-white">
+                  <option value="Featured">Featured</option>
+                  <option value="New Arrival">New Arrival</option>
+                  <option value="Best Seller">Best Seller</option>
+                  <option value="None">Standard (No Badge)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-navy/70 mb-1.5">Availability</label>
+                <select id="prodAvailable" class="w-full px-3.5 py-2.5 rounded-xl border border-rosegold/35 bg-ivory text-sm text-navy focus:outline-none focus:border-royal focus:bg-white">
+                  <option value="true">In Stock (Available)</option>
+                  <option value="false">Out of Stock</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-navy/70 mb-1.5">Detailed Product Description *</label>
+              <textarea id="prodDescription" rows="3" required placeholder="Describe the contents, luxury packaging, dimensions, and gifting appeal..." class="w-full px-4 py-2.5 rounded-xl border border-rosegold/35 bg-ivory text-sm text-navy focus:outline-none focus:border-royal focus:bg-white"></textarea>
+            </div>
+          </div>
+
+          <!-- Right Image Upload & Preview (5 Cols) -->
+          <div class="lg:col-span-5 flex flex-col justify-between bg-ivory p-5 rounded-2xl border border-rosegold/25 space-y-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-navy/70 mb-2">Product Picture (Upload or URL)</label>
+              
+              <!-- Image Live Preview Box -->
+              <div class="relative w-full h-44 rounded-xl overflow-hidden bg-white border border-rosegold/30 mb-3 flex items-center justify-center">
+                <img id="adminImagePreview" src="" alt="Product preview" class="w-full h-full object-cover hidden" />
+                <div id="adminImagePlaceholder" class="text-center p-4 text-navy/45">
+                  <svg class="w-8 h-8 mx-auto mb-1 text-rosegold" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                  <span class="text-xs block">Upload from device or enter URL below</span>
+                </div>
+              </div>
+
+              <!-- File Input Trigger -->
+              <div class="flex flex-col sm:flex-row gap-2">
+                <label class="flex-1 cursor-pointer inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-royal text-white hover:bg-royal-dark text-xs font-semibold transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                  <span>Upload Image File</span>
+                  <input type="file" id="prodImageFile" accept="image/*" onchange="handleAdminImageUpload(event)" class="hidden" />
+                </label>
+              </div>
+
+              <!-- Optional Image URL Input -->
+              <div class="mt-2.5">
+                <input type="text" id="prodImageUrl" oninput="handleAdminImageUrlInput(this.value)" placeholder="Or paste image URL (https://...)" class="w-full px-3.5 py-2 rounded-xl border border-rosegold/30 bg-white text-xs text-navy focus:outline-none focus:border-royal" />
+              </div>
+            </div>
+
+            <button type="submit" id="adminSubmitBtn" class="w-full py-3.5 rounded-xl bg-rosegold hover:bg-rosegold-dark text-white font-semibold text-sm shadow-gold-glow transition">
+              Save Product to Store
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Existing Products Inventory Table -->
+      <div class="bg-white rounded-3xl border border-rosegold/30 shadow-luxury overflow-hidden">
+        <div class="p-6 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="font-luxury text-2xl sm:text-3xl font-bold text-royal">Manage Store Inventory</h3>
+            <p class="text-xs text-navy/60">Toggle availability, edit prices/descriptions, replace photos, or remove items.</p>
+          </div>
+          <input type="text" id="adminTableSearch" oninput="renderAdminProductTable()" placeholder="Filter inventory..." class="px-4 py-2 rounded-xl border border-rosegold/30 bg-ivory text-xs sm:text-sm text-navy focus:outline-none focus:border-royal" />
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-ivory text-navy/70 text-[11px] uppercase tracking-wider border-b border-rosegold/20">
+                <th class="py-3.5 px-5">Product</th>
+                <th class="py-3.5 px-4">Category</th>
+                <th class="py-3.5 px-4">Price (PKR)</th>
+                <th class="py-3.5 px-4">Tag</th>
+                <th class="py-3.5 px-4">Availability</th>
+                <th class="py-3.5 px-5 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductTableBody" class="divide-y divide-gray-100 text-sm">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM CONFIRMATION DIALOG MODAL ==================== -->
+  <div id="confirmDialogModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-navy/75 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-rosegold/30 text-center space-y-4">
+      <div class="w-12 h-12 rounded-full bg-red-50 text-red-600 mx-auto flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </div>
+      <h4 id="confirmDialogTitle" class="font-luxury text-2xl font-bold text-royal">Confirm Action</h4>
+      <p id="confirmDialogMessage" class="text-xs sm:text-sm text-navy/70">Are you sure you want to proceed?</p>
+      <div class="flex items-center gap-3 pt-2">
+        <button onclick="closeConfirmDialog()" class="flex-1 py-2.5 rounded-xl border border-gray-200 hover:bg-gray-50 text-navy text-xs font-semibold transition">
+          Cancel
+        </button>
+        <button id="confirmDialogProceedBtn" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed bottom-6 left-6 z-[70] flex flex-col gap-2.5 pointer-events-none max-w-sm"></div>
+
+  <!-- ==================== APPLICATION LOGIC (VANILLA JAVASCRIPT) ==================== -->
+  <script>
+    // =========================================================================
+    // 1. CONFIGURATION & INITIAL 12 LUXURY GIFT PRODUCTS
+    // =========================================================================
+    const STORAGE_KEY = 'ms_gifts_products_v1';
+    const ADMIN_SESSION_KEY = 'ms_gifts_admin_authenticated';
+    const WHATSAPP_NUMBER = '923122800099';
+
+    // Graceful SVG Data URI fallback if an image fails to load offline
+    const FALLBACK_SVG_IMAGE = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1C1611"/>
+            <stop offset="100%" stop-color="#17120D"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="600" fill="url(#g)"/>
+        <rect x="30" y="30" width="540" height="540" rx="24" fill="none" stroke="#B07A22" stroke-width="2" stroke-opacity="0.6"/>
+        <text x="300" y="285" fill="#B07A22" font-family="Georgia, serif" font-size="38" font-weight="bold" text-anchor="middle" letter-spacing="4">MS GIFTS</text>
+        <text x="300" y="330" fill="#FDF6EE" font-family="sans-serif" font-size="16" text-anchor="middle" opacity="0.8">Luxury Curated Keepsake</text>
+      </svg>
+    `);
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'prod-1',
+        name: 'Rose Bloom Gift Box',
+        price: 2499,
+        category: 'Floral & Bouquets',
+        badge: 'Best Seller',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+        description: 'Velvet-touch keepsake box brimming with handpicked crimson and blush roses, finished with satin rose-gold ribbon and a personalized gold-foiled message card.'
+      },
+      {
+        id: 'prod-2',
+        name: 'Luxury Chocolate Hamper',
+        price: 3199,
+        category: 'Gourmet & Chocolates',
+        badge: 'Featured',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=80',
+        description: 'An indulgent assortment of imported Belgian pralines, roasted hazelnut truffles, dark cocoa bars, and gold-wrapped ferrero delicacies in a royal presentation tray.'
+      },
+      {
+        id: 'prod-3',
+        name: 'Personalised Mug',
+        price: 999,
+        category: 'Personalized',
+        badge: 'New Arrival',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=800&q=80',
+        description: 'Fine matte ceramic mug custom-printed with your recipient’s name, monogram, or cherished quote, nestled inside a cushioned gift box.'
+      },
+      {
+        id: 'prod-4',
+        name: 'Birthday Surprise Box',
+        price: 2799,
+        category: 'Celebrations',
+        badge: 'Best Seller',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=80',
+        description: 'An unforgettable birthday celebration box featuring gourmet treats, scented mini candle, celebratory confetti popper, and custom birthday wish card.'
+      },
+      {
+        id: 'prod-5',
+        name: 'Forever Yours Teddy',
+        price: 1899,
+        category: 'Celebrations',
+        badge: 'Featured',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=800&q=80',
+        description: 'Ultra-plush champagne-cream teddy bear holding a satin heart ribbon, accompanied by a miniature rose stem and love note.'
+      },
+      {
+        id: 'prod-6',
+        name: 'Elegant Perfume Set',
+        price: 3499,
+        category: 'Luxury Sets',
+        badge: 'Best Seller',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80',
+        description: 'Sophisticated Eau de Parfum duo blending warm amber, damask rose, and white musk notes in crystal-cut flacons inside a magnetic gift case.'
+      },
+      {
+        id: 'prod-7',
+        name: 'Premium Dry Fruit Basket',
+        price: 3999,
+        category: 'Gourmet & Chocolates',
+        badge: 'Featured',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1596591606975-97ee5cef3a1e?auto=format&fit=crop&w=800&q=80',
+        description: 'Handwoven artisan basket stocked with roasted California almonds, Iranian pistachios, cashews, walnuts, and stuffed Medjool dates.'
+      },
+      {
+        id: 'prod-8',
+        name: 'Mini Jewellery Gift Set',
+        price: 2299,
+        category: 'Luxury Sets',
+        badge: 'New Arrival',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80',
+        description: 'Dainty 18k rose-gold plated pendant necklace and matching crystal stud earrings presented in a suede-lined royal navy jewellery box.'
+      },
+      {
+        id: 'prod-9',
+        name: 'Memory Scrapbook',
+        price: 1599,
+        category: 'Personalized',
+        badge: 'New Arrival',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80',
+        description: 'Hardcover linen-bound keepsake scrapbook with thick ivory pages, metallic pens, corner stickers, and ribbon tie for preserving shared memories.'
+      },
+      {
+        id: 'prod-10',
+        name: 'Congratulations Hamper',
+        price: 2999,
+        category: 'Celebrations',
+        badge: 'Featured',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=800&q=80',
+        description: 'Celebrate graduations, promotions, and new beginnings with sparkling non-alcoholic grape juice, artisan chocolates, and a gold trophy keepsake.'
+      },
+      {
+        id: 'prod-11',
+        name: 'Self-Care Gift Box',
+        price: 2599,
+        category: 'Luxury Sets',
+        badge: 'Best Seller',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?auto=format&fit=crop&w=800&q=80',
+        description: 'Spa-at-home sanctuary box containing lavender bath salts, soy aromatherapy candle, shea hand cream, silk sleep mask, and herbal tea.'
+      },
+      {
+        id: 'prod-12',
+        name: 'Classic Gift Bouquet',
+        price: 1999,
+        category: 'Floral & Bouquets',
+        badge: 'New Arrival',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=800&q=80',
+        description: 'Freshly arranged hand-tied bouquet of pastel roses, baby’s breath, and eucalyptus wrapped in waterproof Korean parchment and silk ribbon.'
+      }
+    ];
+
+    const CATEGORIES = [
+      { name: 'All', label: 'All Gifts', icon: '✦' },
+      { name: 'Floral & Bouquets', label: 'Floral & Bouquets', icon: '❀' },
+      { name: 'Gourmet & Chocolates', label: 'Gourmet & Chocolates', icon: '❖' },
+      { name: 'Personalized', label: 'Personalized', icon: '✎' },
+      { name: 'Luxury Sets', label: 'Luxury Sets', icon: '♛' },
+      { name: 'Celebrations', label: 'Celebrations', icon: '✧' }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let products = [];
+    let filterState = {
+      category: 'All',
+      tag: 'All',
+      search: '',
+      sort: 'default'
+    };
+    let activeSpotlightTab = 'Featured';
+    let currentModalProduct = null;
+    let currentModalQty = 1;
+    let adminImageBase64 = '';
+    let pendingConfirmCallback = null;
+
+    // =========================================================================
+    // 3. LOCALSTORAGE PERSISTENCE & INITIALIZATION
+    // =========================================================================
+    function loadProductsFromStorage() {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            products = parsed;
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Error reading products from localStorage:', err);
+      }
+      // Seed default 12 products only if storage is empty or uninitialized
+      products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      saveProductsToStorage();
+    }
+
+    function saveProductsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+      } catch (err) {
+        showToast('Storage limit reached! Try uploading a smaller image file.', 'error');
+        console.error('Failed to save to localStorage:', err);
+      }
+    }
+
+    function formatPKR(amount) {
+      const num = Number(amount) || 0;
+      return 'Rs. ' + num.toLocaleString('en-PK');
+    }
+
+    // =========================================================================
+    // 4. WHATSAPP ORDERING ENGINE
+    // =========================================================================
+    function buildWhatsAppOrderUrl(productName, unitPrice, quantity = 1) {
+      const formattedPrice = formatPKR(unitPrice);
+      const message =
+`Hello MS Gifts!
+I would like to order:
+Product: ${productName}
+Price: ${formattedPrice}
+Quantity: ${quantity}
+Please guide me regarding my order.`;
+
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+
+    function triggerDirectWhatsAppOrder(productId, quantity = 1) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      if (!product.available) {
+        showToast('This item is currently out of stock.', 'error');
+        return;
+      }
+      const url = buildWhatsAppOrderUrl(product.name, product.price, quantity);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================================
+    // 5. STOREFRONT RENDERING (CATEGORIES, SPOTLIGHTS, MAIN CATALOG)
+    // =========================================================================
+    function renderCategoryUI() {
+      // 1. Render Category Showcase Cards
+      const showcaseGrid = document.getElementById('categoryShowcaseGrid');
+      if (showcaseGrid) {
+        showcaseGrid.innerHTML = CATEGORIES.map(cat => {
+          const isActive = filterState.category === cat.name;
+          const count = cat.name === 'All'
+            ? products.length
+            : products.filter(p => p.category === cat.name).length;
+
+          return `
+            <button 
+              onclick="selectCategoryFilter('${cat.name}', true)"
+              class="group p-5 rounded-2xl border text-center transition-all duration-300 flex flex-col items-center justify-center gap-2 ${
+                isActive 
+                  ? 'bg-royal text-white border-royal shadow-luxury-hover -translate-y-1' 
+                  : 'bg-ivory hover:bg-white text-navy border-rosegold/25 hover:border-rosegold shadow-sm hover:shadow-luxury'
+              }"
+            >
+              <span class="w-11 h-11 rounded-full flex items-center justify-center text-lg transition-colors ${
+                isActive ? 'bg-rosegold text-white' : 'bg-white text-rosegold group-hover:bg-royal group-hover:text-white border border-rosegold/25'
+              }">
+                ${cat.icon}
+              </span>
+              <span class="font-semibold text-xs sm:text-sm leading-tight mt-1">${cat.label}</span>
+              <span class="text-[11px] ${isActive ? 'text-rosegold-light' : 'text-navy/50'}">${count} ${count === 1 ? 'Gift' : 'Gifts'}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // 2. Render Catalog Filter Pills
+      const pillsContainer = document.getElementById('categoryFilterPills');
+      if (pillsContainer) {
+        pillsContainer.innerHTML = CATEGORIES.map(cat => {
+          const isActive = filterState.category === cat.name;
+          return `
+            <button 
+              onclick="selectCategoryFilter('${cat.name}', false)"
+              class="whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+                isActive
+                  ? 'bg-royal text-white shadow-sm'
+                  : 'bg-white text-navy/75 hover:text-royal border border-rosegold/25 hover:border-rosegold'
+              }"
+            >
+              ${cat.label}
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function createProductCardHTML(product) {
+      const isAvailable = product.available !== false;
+      const badgeHTML = product.badge && product.badge !== 'None'
+        ? `<span class="px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide shadow-sm ${
+            product.badge === 'Best Seller' ? 'bg-royal text-white' :
+            product.badge === 'New Arrival' ? 'bg-rosegold text-white' :
+            'bg-navy text-rosegold-light'
+          }">${escapeHTML(product.badge)}</span>`
+        : '<span></span>';
+
+      const stockBadgeHTML = isAvailable
+        ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> In Stock
+           </span>`
+        : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-red-50 text-red-700 border border-red-200">
+             <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> Out of Stock
+           </span>`;
+
+      return `
+        <article class="product-card bg-white rounded-2xl border border-rosegold/20 shadow-luxury hover:shadow-luxury-hover overflow-hidden flex flex-col justify-between group">
+          <div>
+            <!-- Image Container -->
+            <div onclick="openProductModal('${product.id}')" class="relative aspect-[4/3] bg-ivory overflow-hidden cursor-pointer">
+              <img 
+                src="${product.image || FALLBACK_SVG_IMAGE}" 
+                alt="${escapeHTML(product.name)}" 
+                loading="lazy"
+                onerror="this.onerror=null; this.src='${FALLBACK_SVG_IMAGE}';"
+                class="product-img w-full h-full object-cover ${!isAvailable ? 'opacity-60 grayscale-[35%]' : ''}"
+              />
+              
+              <!-- Top Badges Row -->
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+                ${badgeHTML}
+              </div>
+
+              <!-- Hover Quick View Pill -->
+              <div class="absolute inset-0 bg-navy/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="px-4 py-2 rounded-full bg-white/95 text-royal text-xs font-semibold shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform">
+                  Quick View &amp; Quantity
+                </span>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-5 pb-3">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-rosegold-dark">
+                  ${escapeHTML(product.category)}
+                </span>
+                ${stockBadgeHTML}
+              </div>
+
+              <h3 onclick="openProductModal('${product.id}')" class="font-luxury text-2xl font-bold text-royal hover:text-rosegold-dark transition cursor-pointer leading-snug line-clamp-1">
+                ${escapeHTML(product.name)}
+              </h3>
+
+              <p class="text-xs text-navy/65 mt-1.5 line-clamp-2 leading-relaxed min-h-[2.5rem]">
+                ${escapeHTML(product.description)}
+              </p>
+            </div>
+          </div>
+
+          <!-- Card Footer: Price & Action Buttons -->
+          <div class="px-5 pb-5 pt-2">
+            <div class="flex items-baseline justify-between mb-3.5 pt-2.5 border-t border-gray-100">
+              <span class="text-lg sm:text-xl font-bold text-navy">${formatPKR(product.price)}</span>
+              <button onclick="openProductModal('${product.id}')" class="text-xs font-semibold text-royal hover:text-rosegold-dark underline transition">
+                Details
+              </button>
+            </div>
+
+            <button 
+              onclick="triggerDirectWhatsAppOrder('${product.id}', 1)"
+              ${!isAvailable ? 'disabled' : ''}
+              class="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all ${
+                isAvailable 
+                  ? 'bg-royal hover:bg-royal-dark text-white shadow-sm hover:shadow-md active:scale-[0.99]' 
+                  : 'bg-gray-200 text-gray-500 cursor-not-allowed'
+              }"
+            >
+              <svg class="w-4 h-4 ${isAvailable ? 'text-[#25D366]' : 'text-gray-400'}" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+              <span>${isAvailable ? 'Order Now' : 'Currently Unavailable'}</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSpotlightSection() {
+      const grid = document.getElementById('spotlightGrid');
+      if (!grid) return;
+
+      let spotlightItems = products.filter(p => p.badge === activeSpotlightTab);
+      if (spotlightItems.length === 0) {
+        spotlightItems = products.slice(0, 4);
+      } else {
+        spotlightItems = spotlightItems.slice(0, 4);
+      }
+
+      grid.innerHTML = spotlightItems.map(p => createProductCardHTML(p)).join('');
+    }
+
+    function switchSpotlightTab(tabName) {
+      activeSpotlightTab = tabName;
+      document.querySelectorAll('.spotlight-tab').forEach(btn => {
+        if (btn.id === `tab-${tabName}`) {
+          btn.classList.add('bg-royal', 'text-white');
+          btn.classList.remove('text-navy/70');
+        } else {
+          btn.classList.remove('bg-royal', 'text-white');
+          btn.classList.add('text-navy/70');
+        }
+      });
+      renderSpotlightSection();
+    }
+
+    function renderCatalogGrid() {
+      const grid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyState');
+      const countText = document.getElementById('catalogCountText');
+      const resetBtn = document.getElementById('resetFiltersBtn');
+
+      let filtered = [...products];
+
+      // Category Filter
+      if (filterState.category !== 'All') {
+        filtered = filtered.filter(p => p.category === filterState.category);
+      }
+
+      // Badge/Tag Filter
+      if (filterState.tag !== 'All') {
+        filtered = filtered.filter(p => p.badge === filterState.tag);
+      }
+
+      // Search Query Filter
+      if (filterState.search.trim() !== '') {
+        const q = filterState.search.trim().toLowerCase();
+        filtered = filtered.filter(p =>
+          p.name.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q)
+        );
+      }
+
+      // Price / Name Sorting
+      if (filterState.sort === 'price-asc') {
+        filtered.sort((a, b) => Number(a.price) - Number(b.price));
+      } else if (filterState.sort === 'price-desc') {
+        filtered.sort((a, b) => Number(b.price) - Number(a.price));
+      } else if (filterState.sort === 'name-asc') {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      // Update Counts & Reset Visibility
+      const hasActiveFilters = filterState.category !== 'All' || filterState.tag !== 'All' || filterState.search.trim() !== '' || filterState.sort !== 'default';
+      resetBtn.classList.toggle('hidden', !hasActiveFilters);
+      countText.innerHTML = `Showing <span class="font-semibold text-royal">${filtered.length}</span> of ${products.length} curated gifts`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        grid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        grid.classList.remove('hidden');
+        grid.innerHTML = filtered.map(p => createProductCardHTML(p)).join('');
+      }
+    }
+
+    function refreshAllStorefrontViews() {
+      renderCategoryUI();
+      renderSpotlightSection();
+      renderCatalogGrid();
+    }
+
+    // =========================================================================
+    // 6. FILTER, SEARCH & SORT HANDLERS
+    // =========================================================================
+    function selectCategoryFilter(categoryName, shouldScroll = false) {
+      filterState.category = categoryName;
+      renderCategoryUI();
+      renderCatalogGrid();
+      if (shouldScroll) {
+        document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function setQuickFilter(tagValue) {
+      filterState.tag = tagValue;
+      filterState.category = 'All';
+      document.getElementById('tagFilterSelect').value = tagValue;
+      renderCategoryUI();
+      renderCatalogGrid();
+    }
+
+    function handleTagFilter(val) {
+      filterState.tag = val;
+      renderCatalogGrid();
+    }
+
+    function handleSortChange(val) {
+      filterState.sort = val;
+      renderCatalogGrid();
+    }
+
+    function handleSearchInput(val) {
+      filterState.search = val;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', val.trim() === '');
+      renderCatalogGrid();
+    }
+
+    function clearSearch() {
+      filterState.search = '';
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderCatalogGrid();
+    }
+
+    function resetAllFilters() {
+      filterState = { category: 'All', tag: 'All', search: '', sort: 'default' };
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('tagFilterSelect').value = 'All';
+      document.getElementById('sortSelect').value = 'default';
+      refreshAllStorefrontViews();
+    }
+
+    function focusCatalogSearch() {
+      const catalogEl = document.getElementById('catalog');
+      const searchEl = document.getElementById('searchInput');
+      catalogEl.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => searchEl.focus(), 450);
+    }
+
+    // =========================================================================
+    // 7. PRODUCT QUICK-VIEW MODAL & QUANTITY SELECTOR
+    // =========================================================================
+    function openProductModal(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      currentModalProduct = product;
+      currentModalQty = 1;
+
+      const isAvailable = product.available !== false;
+      document.getElementById('modalCategory').textContent = product.category;
+      document.getElementById('modalTitle').textContent = product.name;
+      document.getElementById('modalUnitPrice').textContent = formatPKR(product.price);
+      document.getElementById('modalDescription').textContent = product.description;
+
+      const imgEl = document.getElementById('modalImage');
+      imgEl.src = product.image || FALLBACK_SVG_IMAGE;
+      imgEl.alt = product.name;
+      imgEl.onerror = function() { this.onerror = null; this.src = FALLBACK_SVG_IMAGE; };
+
+      const badgeEl = document.getElementById('modalBadge');
+      if (product.badge && product.badge !== 'None') {
+        badgeEl.textContent = product.badge;
+        badgeEl.classList.remove('hidden');
+      } else {
+        badgeEl.classList.add('hidden');
+      }
+
+      const stockEl = document.getElementById('modalStockStatus');
+      const orderBtn = document.getElementById('modalOrderBtn');
+      if (isAvailable) {
+        stockEl.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full mb-2 bg-emerald-50 text-emerald-700 border border-emerald-200';
+        stockEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> In Stock & Ready to Dispatch';
+        orderBtn.disabled = false;
+        orderBtn.className = 'w-full py-4 px-6 rounded-xl bg-royal hover:bg-royal-dark text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg transition-all';
+      } else {
+        stockEl.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full mb-2 bg-red-50 text-red-700 border border-red-200';
+        stockEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-red-500"></span> Currently Out of Stock';
+        orderBtn.disabled = true;
+        orderBtn.className = 'w-full py-4 px-6 rounded-xl bg-gray-200 text-gray-500 font-semibold text-sm sm:text-base flex items-center justify-center gap-2.5 cursor-not-allowed';
+      }
+
+      updateModalQuantity(0);
+
+      const modal = document.getElementById('productModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateModalQuantity(delta) {
+      if (!currentModalProduct) return;
+      currentModalQty = Math.max(1, Math.min(99, currentModalQty + delta));
+      document.getElementById('modalQuantity').textContent = currentModalQty;
+      document.getElementById('modalTotalPrice').textContent = formatPKR(currentModalProduct.price * currentModalQty);
+    }
+
+    function orderFromModal() {
+      if (!currentModalProduct || currentModalProduct.available === false) return;
+      const url = buildWhatsAppOrderUrl(currentModalProduct.name, currentModalProduct.price, currentModalQty);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      currentModalProduct = null;
+    }
+
+    // =========================================================================
+    // 8. ADMIN AUTHENTICATION & FULL CRUD DASHBOARD
+    // =========================================================================
+    function isAdminAuthenticated() {
+      return sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+    }
+
+    function updateHeaderAdminButton() {
+      const textEl = document.getElementById('headerAdminText');
+      if (textEl) {
+        textEl.textContent = isAdminAuthenticated() ? 'Dashboard' : 'Admin';
+      }
+    }
+
+    function handleAdminAccess() {
+      if (isAdminAuthenticated()) {
+        openAdminDashboard();
+      } else {
+        document.getElementById('adminLoginError').classList.add('hidden');
+        document.getElementById('adminUsername').value = '';
+        document.getElementById('adminPassword').value = '';
+        const modal = document.getElementById('adminLoginModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => document.getElementById('adminUsername').focus(), 100);
+      }
+    }
+
+    function closeAdminLoginModal() {
+      const modal = document.getElementById('adminLoginModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitAdminLogin(event) {
+      event.preventDefault();
+      const user = document.getElementById('adminUsername').value.trim();
+      const pass = document.getElementById('adminPassword').value.trim();
+
+      if (user === 'admin' && pass === 'msgift900') {
+        sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+        closeAdminLoginModal();
+        updateHeaderAdminButton();
+        openAdminDashboard();
+        showToast('Welcome back, Admin! Store manager unlocked.', 'success');
+      } else {
+        document.getElementById('adminLoginError').classList.remove('hidden');
+      }
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      updateHeaderAdminButton();
+      closeAdminDashboard();
+      showToast('Logged out of Admin Portal.', 'info');
+    }
+
+    function openAdminDashboard() {
+      resetAdminForm();
+      renderAdminStats();
+      renderAdminProductTable();
+      document.getElementById('adminDashboardModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAdminDashboard() {
+      document.getElementById('adminDashboardModal').classList.add('hidden');
+      document.body.style.overflow = '';
+      refreshAllStorefrontViews();
+    }
+
+    function renderAdminStats() {
+      const total = products.length;
+      const inStock = products.filter(p => p.available !== false).length;
+      const outStock = total - inStock;
+      const avg = total > 0
+        ? Math.round(products.reduce((sum, p) => sum + Number(p.price || 0), 0) / total)
+        : 0;
+
+      document.getElementById('statTotalProducts').textContent = total;
+      document.getElementById('statInStock').textContent = inStock;
+      document.getElementById('statOutOfStock').textContent = outStock;
+      document.getElementById('statAvgPrice').textContent = formatPKR(avg);
+    }
+
+    // Image Upload Handler using FileReader + Canvas compression so localStorage stays fast and clean
+    function handleAdminImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        showToast('Please select a valid image file (JPG, PNG, WebP).', 'error');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          // Resize cleanly to max 800px width/height to prevent localStorage quota overflow while keeping crisp luxury quality
+          const maxDim = 800;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.84);
+          adminImageBase64 = compressedDataUrl;
+          document.getElementById('prodImageUrl').value = '';
+          setAdminPreviewImage(compressedDataUrl);
+          showToast('Image uploaded & ready!', 'success');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleAdminImageUrlInput(url) {
+      const trimmed = url.trim();
+      if (trimmed) {
+        adminImageBase64 = '';
+        setAdminPreviewImage(trimmed);
+      } else if (!adminImageBase64) {
+        setAdminPreviewImage('');
+      }
+    }
+
+    function setAdminPreviewImage(src) {
+      const previewEl = document.getElementById('adminImagePreview');
+      const placeholderEl = document.getElementById('adminImagePlaceholder');
+      if (src) {
+        previewEl.src = src;
+        previewEl.onerror = function() { this.onerror = null; this.src = FALLBACK_SVG_IMAGE; };
+        previewEl.classList.remove('hidden');
+        placeholderEl.classList.add('hidden');
+      } else {
+        previewEl.src = '';
+        previewEl.classList.add('hidden');
+        placeholderEl.classList.remove('hidden');
+      }
+    }
+
+    function saveProductForm(event) {
+      event.preventDefault();
+
+      const editId = document.getElementById('editProductId').value;
+      const name = document.getElementById('prodName').value.trim();
+      const price = Math.max(1, parseInt(document.getElementById('prodPrice').value, 10) || 0);
+      const category = document.getElementById('prodCategory').value;
+      const badge = document.getElementById('prodBadge').value;
+      const available = document.getElementById('prodAvailable').value === 'true';
+      const description = document.getElementById('prodDescription').value.trim();
+      const urlInput = document.getElementById('prodImageUrl').value.trim();
+
+      let finalImage = adminImageBase64 || urlInput || FALLBACK_SVG_IMAGE;
+
+      if (editId) {
+        // Update Existing Product
+        const idx = products.findIndex(p => p.id === editId);
+        if (idx !== -1) {
+          products[idx] = {
+            ...products[idx],
+            name,
+            price,
+            category,
+            badge,
+            available,
+            description,
+            image: finalImage
+          };
+          showToast(`Updated "${name}" successfully!`, 'success');
+        }
+      } else {
+        // Create New Product at top of catalog
+        const newProduct = {
+          id: 'prod-' + Date.now(),
+          name,
+          price,
+          category,
+          badge,
+          available,
+          description,
+          image: finalImage
+        };
+        products.unshift(newProduct);
+        showToast(`Added "${name}" to MS GIFTS catalog!`, 'success');
+      }
+
+      saveProductsToStorage();
+      resetAdminForm();
+      renderAdminStats();
+      renderAdminProductTable();
+      refreshAllStorefrontViews();
+    }
+
+    function editAdminProduct(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      document.getElementById('editProductId').value = product.id;
+      document.getElementById('prodName').value = product.name;
+      document.getElementById('prodPrice').value = product.price;
+      document.getElementById('prodCategory').value = product.category;
+      document.getElementById('prodBadge').value = product.badge || 'None';
+      document.getElementById('prodAvailable').value = product.available !== false ? 'true' : 'false';
+      document.getElementById('prodDescription').value = product.description;
+
+      if (product.image && product.image.startsWith('data:')) {
+        adminImageBase64 = product.image;
+        document.getElementById('prodImageUrl').value = '';
+      } else {
+        adminImageBase64 = '';
+        document.getElementById('prodImageUrl').value = product.image || '';
+      }
+      setAdminPreviewImage(product.image);
+
+      document.getElementById('adminFormTitle').textContent = `Edit Gift: ${product.name}`;
+      document.getElementById('adminSubmitBtn').textContent = 'Update Gift Product';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+
+      document.getElementById('adminFormCard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetAdminForm() {
+      document.getElementById('productForm').reset();
+      document.getElementById('editProductId').value = '';
+      document.getElementById('prodImageFile').value = '';
+      adminImageBase64 = '';
+      setAdminPreviewImage('');
+      document.getElementById('adminFormTitle').textContent = 'Add New Gift Product';
+      document.getElementById('adminSubmitBtn').textContent = 'Save Product to Store';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+    }
+
+    function toggleProductAvailability(productId) {
+      const idx = products.findIndex(p => p.id === productId);
+      if (idx === -1) return;
+
+      products[idx].available = !(products[idx].available !== false);
+      saveProductsToStorage();
+      renderAdminStats();
+      renderAdminProductTable();
+      refreshAllStorefrontViews();
+
+      const statusText = products[idx].available ? 'In Stock' : 'Out of Stock';
+      showToast(`"${products[idx].name}" marked as ${statusText}.`, 'info');
+    }
+
+    function requestDeleteProduct(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      openConfirmDialog(
+        'Delete Gift Product?',
+        `Are you sure you want to permanently remove "${product.name}" from MS GIFTS?`,
+        () => {
+          products = products.filter(p => p.id !== productId);
+          saveProductsToStorage();
+          renderAdminStats();
+          renderAdminProductTable();
+          refreshAllStorefrontViews();
+          if (document.getElementById('editProductId').value === productId) {
+            resetAdminForm();
+          }
+          showToast(`Deleted "${product.name}" from catalog.`, 'success');
+        }
+      );
+    }
+
+    function confirmResetDefaults() {
+      openConfirmDialog(
+        'Restore Default 12 Products?',
+        'This will replace your current catalog edits with the original 12 MS GIFTS products. Continue?',
+        () => {
+          products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+          saveProductsToStorage();
+          resetAdminForm();
+          renderAdminStats();
+          renderAdminProductTable();
+          refreshAllStorefrontViews();
+          showToast('Default 12 luxury gifts restored!', 'success');
+        }
+      );
+    }
+
+    function renderAdminProductTable() {
+      const tbody = document.getElementById('adminProductTableBody');
+      if (!tbody) return;
+
+      const query = (document.getElementById('adminTableSearch')?.value || '').trim().toLowerCase();
+      const filtered = query
+        ? products.filter(p => p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query))
+        : products;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-10 text-center text-navy/55 text-sm">
+              No products found matching your inventory search.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(p => {
+        const isAvailable = p.available !== false;
+        return `
+          <tr class="hover:bg-ivory/70 transition">
+            <td class="py-3.5 px-5">
+              <div class="flex items-center gap-3.5">
+                <img 
+                  src="${p.image || FALLBACK_SVG_IMAGE}" 
+                  alt="${escapeHTML(p.name)}" 
+                  onerror="this.onerror=null; this.src='${FALLBACK_SVG_IMAGE}';"
+                  class="w-12 h-12 rounded-xl object-cover border border-rosegold/25 shrink-0 bg-ivory"
+                />
+                <div>
+                  <p class="font-semibold text-royal leading-snug">${escapeHTML(p.name)}</p>
+                  <p class="text-xs text-navy/55 line-clamp-1 max-w-xs">${escapeHTML(p.description)}</p>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 text-xs font-medium text-navy/75 whitespace-nowrap">${escapeHTML(p.category)}</td>
+            <td class="py-3.5 px-4 font-bold text-navy whitespace-nowrap">${formatPKR(p.price)}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rosegold-50 text-rosegold-dark border border-rosegold/25">
+                ${escapeHTML(p.badge || 'Standard')}
+              </span>
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <button 
+                onclick="toggleProductAvailability('${p.id}')"
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold transition ${
+                  isAvailable 
+                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100' 
+                    : 'bg-red-50 text-red-700 border border-red-200 hover:bg-red-100'
+                }"
+              >
+                <span class="w-2 h-2 rounded-full ${isAvailable ? 'bg-emerald-500' : 'bg-red-500'}"></span>
+                <span>${isAvailable ? 'In Stock' : 'Out of Stock'}</span>
+              </button>
+            </td>
+            <td class="py-3.5 px-5 text-right whitespace-nowrap space-x-2">
+              <button onclick="editAdminProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-royal-50 hover:bg-royal text-royal hover:text-white text-xs font-semibold transition">
+                Edit
+              </button>
+              <button onclick="requestDeleteProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-xs font-semibold transition">
+                Delete
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. CUSTOM CONFIRMATION MODAL, TOASTS & UI UTILITIES
+    // =========================================================================
+    function openConfirmDialog(title, message, onConfirm) {
+      document.getElementById('confirmDialogTitle').textContent = title;
+      document.getElementById('confirmDialogMessage').textContent = message;
+      pendingConfirmCallback = onConfirm;
+
+      const proceedBtn = document.getElementById('confirmDialogProceedBtn');
+      proceedBtn.onclick = function() {
+        const cb = pendingConfirmCallback;
+        closeConfirmDialog();
+        if (typeof cb === 'function') cb();
+      };
+
+      const modal = document.getElementById('confirmDialogModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmDialog() {
+      const modal = document.getElementById('confirmDialogModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingConfirmCallback = null;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+
+      const colors = type === 'error'
+        ? 'bg-red-700 text-white border-red-500'
+        : type === 'info'
+        ? 'bg-royal text-white border-rosegold'
+        : 'bg-navy text-white border-rosegold';
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border shadow-2xl text-xs sm:text-sm font-medium transform transition-all duration-300 translate-y-3 opacity-0 ${colors}`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-rosegold-light shrink-0"></span>
+        <span>${escapeHTML(message)}</span>
+      `;
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-3', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-3', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const openIcon = document.getElementById('menuIconOpen');
+      const closeIcon = document.getElementById('menuIconClose');
+      const isHidden = menu.classList.contains('hidden');
+
+      menu.classList.toggle('hidden', !isHidden);
+      openIcon.classList.toggle('hidden', isHidden);
+      closeIcon.classList.toggle('hidden', !isHidden);
+    }
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function initScrollReveal() {
+      const reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(el => el.classList.add('visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      reveals.forEach(el => observer.observe(el));
+    }
+
+    // Close modals on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProductModal();
+        closeAdminLoginModal();
+        closeConfirmDialog();
+      }
+    });
+
+    // Close modals on backdrop click
+    document.getElementById('productModal').addEventListener('click', (e) => {
+      if (e.target.id === 'productModal') closeProductModal();
+    });
+    document.getElementById('adminLoginModal').addEventListener('click', (e) => {
+      if (e.target.id === 'adminLoginModal') closeAdminLoginModal();
+    });
+
+    // =========================================================================
+    // 10. BOOTSTRAP APPLICATION ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+      loadProductsFromStorage();
+      updateHeaderAdminButton();
+      refreshAllStorefrontViews();
+      initScrollReveal();
+    });
+  </script>
+  
+  <script>
+    // MS GIFT brand logo (embedded so the file works standalone)
+    (function () {
+      var LOGO = "data:image/jpeg;base64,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";
+      document.querySelectorAll('[data-brand-logo]').forEach(function (i) { i.src = LOGO; });
+      document.getElementById('siteFavicon').href = LOGO;
+    })();
+  </script>
+</body>
+</html>
